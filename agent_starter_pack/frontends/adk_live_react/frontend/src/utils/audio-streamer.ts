@@ -149,34 +149,56 @@ export class AudioStreamer {
       }
 
       source.buffer = audioBuffer;
-      source.connect(this.gainNode);
+      const duration = audioBuffer.duration;
 
-      const worklets = registeredWorklets.get(this.context);
+      if (duration > 0) {
+        // Create a localized gain node for this buffer
+        const bufferGain = this.context.createGain();
 
-      if (worklets) {
-        Object.entries(worklets).forEach(([, graph]) => {
-          const { node, handlers } = graph;
-          if (node) {
-            source.connect(node);
-            node.port.onmessage = function (ev: MessageEvent) {
-              handlers.forEach((handler) => {
-                handler.call(node.port, ev);
-              });
-            };
-            node.connect(this.context.destination);
-          }
-        });
+        // Ensure we never schedule in the past
+        const startTime = Math.max(this.scheduledTime, this.context.currentTime);
+
+        // Use a 5ms crossfade, or less if the buffer is extremely short
+        const fadeTime = Math.min(0.005, duration / 2);
+
+        // Envelope: Fade in
+        bufferGain.gain.setValueAtTime(0, startTime);
+        bufferGain.gain.linearRampToValueAtTime(1, startTime + fadeTime);
+
+        // Envelope: Fade out (overlapping into the next buffer's fade in)
+        bufferGain.gain.setValueAtTime(1, startTime + duration - fadeTime);
+        bufferGain.gain.linearRampToValueAtTime(0, startTime + duration);
+
+        source.connect(bufferGain);
+        bufferGain.connect(this.gainNode);
+
+        const worklets = registeredWorklets.get(this.context);
+
+        if (worklets) {
+          Object.entries(worklets).forEach(([, graph]) => {
+            const { node, handlers } = graph;
+            if (node) {
+              bufferGain.connect(node);
+              node.port.onmessage = function (ev: MessageEvent) {
+                handlers.forEach((handler) => {
+                  handler.call(node.port, ev);
+                });
+              };
+              node.connect(this.context.destination);
+            }
+          });
+        }
+
+        source.start(startTime);
+
+        // Calculate next scheduled time with overlap
+        // We overlap by fadeTime so the next buffer fades in while this one fades out
+        // keeping the overall volume constant
+        this.scheduledTime = startTime + duration - fadeTime;
+      } else {
+        // Fallback for zero duration (shouldn't happen, but just in case)
+        this.scheduledTime = Math.max(this.scheduledTime, this.context.currentTime);
       }
-
-      // i added this trying to fix clicks
-      // this.gainNode.gain.setValueAtTime(0, 0);
-      // this.gainNode.gain.linearRampToValueAtTime(1, 1);
-
-      // Ensure we never schedule in the past
-      const startTime = Math.max(this.scheduledTime, this.context.currentTime);
-      source.start(startTime);
-
-      this.scheduledTime = startTime + audioBuffer.duration;
     }
 
     if (this.audioQueue.length === 0 && this.processingBuffer.length === 0) {
