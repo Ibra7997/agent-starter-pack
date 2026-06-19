@@ -1,0 +1,3 @@
+## 2024-06-19 - React Component Memoization
+**Learning:** Returning functional components inline inside another function (e.g., `CustomPlainTextLog = (msg) => () => <PlainTextMessage ... />`) defeats `React.memo` entirely because a new reference is created on every single render. This forces React to unmount and remount the elements continuously, leading to significant DOM churn, especially in components like Logger that receive frequent state updates.
+**Action:** When using `React.memo` for performance, always ensure that prop components or dynamically chosen components are stable, static references defined outside the render flow.
