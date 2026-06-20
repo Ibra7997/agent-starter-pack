@@ -30,10 +30,14 @@ from google.cloud import logging as google_cloud_logging
 from pydantic import BaseModel
 from websockets.exceptions import ConnectionClosedError
 
+import os
+
+allow_origins = os.getenv("ALLOW_ORIGINS", "").split(",") if os.getenv("ALLOW_ORIGINS") else []
+
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allow_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
