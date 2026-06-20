@@ -1,0 +1,3 @@
+## 2025-02-24 - Screen Reader Labels for Icon-Only Buttons
+**Learning:** Icon-only buttons (like those found in media control trays and toggle buttons) lack descriptive text, making them completely inaccessible to screen reader users and confusing to those who do not understand the icon's meaning. Additionally, stateful buttons (e.g., mute/unmute, connect/disconnect) need dynamic labels to properly reflect the current state to the user.
+**Action:** Consistently apply `aria-label` and `title` attributes to all icon-only buttons to provide a descriptive text equivalent. For stateful buttons, ensure the label dynamically updates (e.g., `aria-label={!muted ? "Mute microphone" : "Unmute microphone"}`).
