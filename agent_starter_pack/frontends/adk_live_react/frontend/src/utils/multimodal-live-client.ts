@@ -16,7 +16,6 @@
 
 import { Content, GenerativeContentBlob, Part } from "@google/generative-ai";
 import { EventEmitter } from "eventemitter3";
-import { difference } from "lodash";
 import {
   isInterrupted,
   isModelTurn,
@@ -91,7 +90,7 @@ export class MultimodalLiveClient extends EventEmitter<MultimodalLiveClientEvent
     url = url || defaultWsUrl;
     this.url = new URL("ws", url).href;
     this.userId = userId;
-    this.runId = runId || crypto.randomUUID(); // Ensure runId is always a string by providing default
+    this.runId = runId || (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2)); // Ensure runId is always a string by providing default
     this.send = this.send.bind(this);
   }
 
@@ -268,7 +267,7 @@ export class MultimodalLiveClient extends EventEmitter<MultimodalLiveClientEvent
         });
 
         // strip the audio parts out of the modelTurn
-        const otherParts = difference(parts, audioParts);
+        const otherParts = parts.filter(p => !audioParts.includes(p));
         // console.log("otherParts", otherParts);
 
         base64s.forEach((b64) => {
