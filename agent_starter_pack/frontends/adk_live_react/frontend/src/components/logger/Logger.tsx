@@ -18,7 +18,7 @@ import "./logger.scss";
 
 import { Part } from "@google/generative-ai";
 import cn from "classnames";
-import { ReactNode } from "react";
+import { ReactNode, memo } from "react";
 import { useLoggerStore } from "../../utils/store-logger";
 import {
   ClientContentMessage,
@@ -40,7 +40,7 @@ import {
 
 const formatTime = (d: Date) => d.toLocaleTimeString().slice(0, -3);
 
-const LogEntry = ({
+const LogEntry = memo(({
   log,
   MessageComponent,
 }: {
@@ -68,7 +68,7 @@ const LogEntry = ({
     </span>
     {log.count && <span className="count">{log.count}</span>}
   </li>
-);
+));
 
 const PlainTextMessage = ({
   message,
@@ -176,9 +176,8 @@ const ModelTurnLog = ({ message }: Message): JSX.Element => {
   );
 };
 
-const CustomPlainTextLog = (msg: string) => () => (
-  <PlainTextMessage message={msg} />
-);
+const InterruptedLog = () => <PlainTextMessage message="interrupted" />;
+const TurnCompleteLog = () => <PlainTextMessage message="turnComplete" />;
 
 export type LoggerFilterType = "conversations" | "tools" | "none";
 
@@ -215,10 +214,10 @@ const component = (log: StreamingLog) => {
   if (isServerContenteMessage(log.message)) {
     const { serverContent } = log.message;
     if (isInterrupted(serverContent)) {
-      return CustomPlainTextLog("interrupted");
+      return InterruptedLog;
     }
     if (isTurnComplete(serverContent)) {
-      return CustomPlainTextLog("turnComplete");
+      return TurnCompleteLog;
     }
     if (isModelTurn(serverContent)) {
       return ModelTurnLog;

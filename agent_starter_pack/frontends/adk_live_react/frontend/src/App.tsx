@@ -25,7 +25,7 @@ const isDevelopment = window.location.port === '8501';
 const defaultHost = isDevelopment ? `${window.location.hostname}:8000` : window.location.host;
 const defaultUri = `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${defaultHost}/`;
 
-function App() {
+const App = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoStream, setVideoStream] = useState<MediaStream | null>(null);
   const [serverUrl, setServerUrl] = useState<string>(defaultUri);
