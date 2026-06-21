@@ -18,7 +18,7 @@ import "./logger.scss";
 
 import { Part } from "@google/generative-ai";
 import cn from "classnames";
-import { ReactNode } from "react";
+import { ReactNode, memo } from "react";
 import { useLoggerStore } from "../../utils/store-logger";
 import {
   ClientContentMessage,
@@ -40,7 +40,7 @@ import {
 
 const formatTime = (d: Date) => d.toLocaleTimeString().slice(0, -3);
 
-const LogEntry = ({
+const LogEntry = memo(({
   log,
   MessageComponent,
 }: {
@@ -68,7 +68,7 @@ const LogEntry = ({
     </span>
     {log.count && <span className="count">{log.count}</span>}
   </li>
-);
+));
 
 const PlainTextMessage = ({
   message,
