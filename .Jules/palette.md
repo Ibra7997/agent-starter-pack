@@ -1,0 +1,3 @@
+## 2024-06-21 - Dynamic Accessibility on Component Toggle Buttons
+**Learning:** Found a pattern where dynamic React toggle buttons (e.g. mic mute/unmute, side panel open/close, connect/disconnect) relied purely on icon visual state without ARIA labels or tooltips to indicate current state to screen reader users. Dynamic buttons using ternary operators for styling/icons need their accessibility labels similarly toggled.
+**Action:** When implementing icon-only buttons that maintain state (like play/pause), ensure the `aria-label` and `title` attributes dynamically update to reflect the *action* of the current state, ensuring both accessibility and general usability.
