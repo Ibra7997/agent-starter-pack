@@ -19,3 +19,16 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
+
+// Polyfill for crypto.randomUUID in Jest/jsdom environment
+import { randomUUID } from "crypto";
+
+if (typeof window !== "undefined" && !window.crypto) {
+  Object.defineProperty(window, "crypto", {
+    value: {
+      randomUUID: () => randomUUID(),
+    },
+  });
+} else if (typeof window !== "undefined" && !window.crypto.randomUUID) {
+  window.crypto.randomUUID = () => randomUUID();
+}
