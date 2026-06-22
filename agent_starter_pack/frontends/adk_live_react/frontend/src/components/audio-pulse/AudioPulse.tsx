@@ -30,22 +30,16 @@ export type AudioPulseProps = {
 export default function AudioPulse({ active, volume, hover }: AudioPulseProps) {
   const lines = useRef<HTMLDivElement[]>([]);
 
+  // ⚡ Bolt: Removed unnecessary setTimeout polling loop.
+  // The height is now reactively updated only when the 'volume' prop changes.
   useEffect(() => {
-    let timeout: number | null = null;
-    const update = () => {
-      lines.current.forEach(
-        (line, i) =>
+    lines.current.forEach(
+      (line, i) =>
         (line.style.height = `${Math.min(
           24,
           4 + volume * (i === 1 ? 400 : 60),
         )}px`),
-      );
-      timeout = window.setTimeout(update, 100);
-    };
-
-    update();
-
-    return () => clearTimeout((timeout as number)!);
+    );
   }, [volume]);
 
   return (
