@@ -1,0 +1,3 @@
+## 2024-06-22 - Unnecessary Interval DOM Writes & Unmemoized Lists
+**Learning:** In React, setting up a `setTimeout` loop inside a `useEffect` that captures a primitive prop (like `volume`) will continuously rewrite the exact same value to the DOM indefinitely, causing unnecessary main-thread work, especially when idle. Additionally, rendering large lists (like streaming logs) without `React.memo` on the list items causes O(N) rendering on every single append.
+**Action:** Removed the redundant 100ms interval in `AudioPulse` to make it strictly reactive to `volume` prop changes. Added `React.memo` to `LogEntry` in `Logger` to change append rendering from O(N) to O(1).
