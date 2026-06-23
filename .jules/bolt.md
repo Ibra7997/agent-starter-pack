@@ -1,0 +1,3 @@
+## 2024-05-24 - Avoid React State for High-Frequency Visuals
+**Learning:** The microphone volume (`inVolume`) in the frontend was stored in React state and updated every 25ms via an `AudioRecorder` event. Because `SidePanel` is a large component, this caused massive unnecessary re-renders (40fps) just to update a CSS variable.
+**Action:** When mapping high-frequency data streams (like audio volume or scroll position) to visual elements, bypass React's render cycle completely. Store the data in a ref or use an event listener to directly mutate the DOM/CSS variables (`document.documentElement.style.setProperty`).

@@ -102,7 +102,6 @@ function SidePanel({
   const videoStreams = [useWebcam(), useScreenCapture()];
   const [activeVideoStream, setActiveVideoStream] = useState<MediaStream | null>(null);
   const [webcam, screenCapture] = videoStreams;
-  const [inVolume, setInVolume] = useState(0);
   const [audioRecorder] = useState(() => new AudioRecorder());
   const [muted, setMuted] = useState(false);
   const renderCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -120,13 +119,6 @@ function SidePanel({
   }, [connected]);
   
   useEffect(() => {
-    document.documentElement.style.setProperty(
-      "--volume",
-      `${Math.max(5, Math.min(inVolume * 200, 8))}px`,
-    );
-  }, [inVolume]);
-
-  useEffect(() => {
     const onData = (base64: string) => {
       client.sendRealtimeInput([
         {
@@ -135,13 +127,19 @@ function SidePanel({
         },
       ]);
     };
+    const onVolume = (vol: number) => {
+      document.documentElement.style.setProperty(
+        "--volume",
+        `${Math.max(5, Math.min(vol * 200, 8))}px`,
+      );
+    };
     if (connected && !muted && audioRecorder) {
-      audioRecorder.on("data", onData).on("volume", setInVolume).start();
+      audioRecorder.on("data", onData).on("volume", onVolume).start();
     } else {
       audioRecorder.stop();
     }
     return () => {
-      audioRecorder.off("data", onData).off("volume", setInVolume);
+      audioRecorder.off("data", onData).off("volume", onVolume);
     };
   }, [connected, client, muted, audioRecorder]);
 
