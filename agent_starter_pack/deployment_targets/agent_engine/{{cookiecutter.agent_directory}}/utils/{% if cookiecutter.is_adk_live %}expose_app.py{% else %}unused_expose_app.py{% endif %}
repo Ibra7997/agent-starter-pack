@@ -185,7 +185,7 @@ class WebSocketToQueueAdapter:
                 )
         except Exception as e:
             logging.error(f"Error in agent engine: {e}")
-            await self.websocket.send_json({"error": str(e)})
+            await self.websocket.send_json({"error": "An internal error occurred"})
 
     async def run_remote_agent_engine(
         self, project_id: str, location: str, remote_agent_engine_id: str

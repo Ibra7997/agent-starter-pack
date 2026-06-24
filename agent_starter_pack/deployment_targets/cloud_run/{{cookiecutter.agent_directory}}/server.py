@@ -214,7 +214,7 @@ class AgentSession:
 
         except Exception as e:
             logging.error(f"Error in agent: {e}")
-            await self.websocket.send_json({"error": str(e)})
+            await self.websocket.send_json({"error": "An internal error occurred"})
 
 
 def get_connect_and_run_callable(websocket: WebSocket) -> Callable:
