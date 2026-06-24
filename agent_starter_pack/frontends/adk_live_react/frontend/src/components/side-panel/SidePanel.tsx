@@ -87,9 +87,7 @@ function SidePanel({
       setConnectionExpanded(false);
     }
   }, [open, connectionExpanded]);
-  const loggerRef = useRef<HTMLDivElement>(null);
-  const loggerLastHeightRef = useRef<number>(-1);
-  const { log, logs } = useLoggerStore();
+  const log = useLoggerStore((state) => state.log);
 
   const [textInput, setTextInput] = useState("");
   const [selectedOption, setSelectedOption] = useState<{
@@ -226,18 +224,6 @@ function SidePanel({
       alert(`Failed to submit feedback:  ${error}`);
     }
   };
-
-  //scroll the log to the bottom when new logs come in
-  useEffect(() => {
-    if (loggerRef.current) {
-      const el = loggerRef.current;
-      const scrollHeight = el.scrollHeight;
-      if (scrollHeight !== loggerLastHeightRef.current) {
-        el.scrollTop = scrollHeight;
-        loggerLastHeightRef.current = scrollHeight;
-      }
-    }
-  }, [logs]);
 
   // listen for log events and store them
   useEffect(() => {
@@ -407,7 +393,7 @@ function SidePanel({
             : `⏸️${open ? " Paused" : ""}`}
         </div>
       </section>
-      <div className="side-panel-container" ref={loggerRef}>
+      <div className="side-panel-container">
         <Logger
           filter={(selectedOption?.value as LoggerFilterType) || "none"}
         />

@@ -1,0 +1,12 @@
+--- agent_starter_pack/frontends/adk_live_react/frontend/src/components/logger/logger.scss
++++ agent_starter_pack/frontends/adk_live_react/frontend/src/components/logger/logger.scss
+@@ -19,6 +19,9 @@
+   width: 100%;
+   max-width: 100%;
+   display: block;
++  height: 100%;
++  overflow-y: auto;
++  overflow-x: hidden;
+
+   .logger-list {
+     padding: 0 0px 0 25px;

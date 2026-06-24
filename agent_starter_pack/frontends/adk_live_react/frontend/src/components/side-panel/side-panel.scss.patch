@@ -1,0 +1,12 @@
+--- agent_starter_pack/frontends/adk_live_react/frontend/src/components/side-panel/side-panel.scss
++++ agent_starter_pack/frontends/adk_live_react/frontend/src/components/side-panel/side-panel.scss
+@@ -193,8 +193,7 @@
+     align-self: flex-end;
+     width: 400px;
+     flex-grow: 1;
+-    overflow-x: hidden;
+-    overflow-y: auto;
++    overflow: hidden;
+     display: flex; /* make logger fill height */
+     /*scrollbar-gutter: stable both-edges;*/
+   }

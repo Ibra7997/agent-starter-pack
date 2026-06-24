@@ -1,0 +1,11 @@
+--- Logger.tsx
++++ Logger.tsx
+@@ -16,7 +16,7 @@
+ import "./logger.scss";
+
+ import { Part } from "@google/generative-ai";
+ import cn from "classnames";
+-import { ReactNode } from "react";
++import { ReactNode, useEffect, useRef } from "react";
+ import { useLoggerStore } from "../../utils/store-logger";
+ import {
