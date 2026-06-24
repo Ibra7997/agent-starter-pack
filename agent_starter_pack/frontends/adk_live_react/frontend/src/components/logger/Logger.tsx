@@ -18,7 +18,7 @@ import "./logger.scss";
 
 import { Part } from "@google/generative-ai";
 import cn from "classnames";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 import { useLoggerStore } from "../../utils/store-logger";
 import {
   ClientContentMessage,
@@ -232,8 +232,22 @@ export default function Logger({ filter = "none" }: LoggerProps) {
 
   const filterFn = filters[filter];
 
+  const loggerRef = useRef<HTMLDivElement>(null);
+  const loggerLastHeightRef = useRef<number>(-1);
+
+  useEffect(() => {
+    if (loggerRef.current) {
+      const el = loggerRef.current;
+      const scrollHeight = el.scrollHeight;
+      if (scrollHeight !== loggerLastHeightRef.current) {
+        el.scrollTop = scrollHeight;
+        loggerLastHeightRef.current = scrollHeight;
+      }
+    }
+  }, [logs]);
+
   return (
-    <div className="logger">
+    <div className="logger" ref={loggerRef}>
       <ul className="logger-list">
         {logs.filter(filterFn).map((log, key) => {
           return (

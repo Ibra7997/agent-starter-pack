@@ -1,0 +1,41 @@
+--- agent_starter_pack/frontends/adk_live_react/frontend/src/components/side-panel/SidePanel.tsx
++++ agent_starter_pack/frontends/adk_live_react/frontend/src/components/side-panel/SidePanel.tsx
+@@ -75,9 +75,7 @@
+       setConnectionExpanded(false);
+     }
+   }, [open, connectionExpanded]);
+-  const loggerRef = useRef<HTMLDivElement>(null);
+-  const loggerLastHeightRef = useRef<number>(-1);
+-  const { log, logs } = useLoggerStore();
++  const log = useLoggerStore((state) => state.log);
+
+   const [textInput, setTextInput] = useState("");
+   const [selectedOption, setSelectedOption] = useState<{
+@@ -192,18 +190,6 @@
+     }
+   };
+
+-  //scroll the log to the bottom when new logs come in
+-  useEffect(() => {
+-    if (loggerRef.current) {
+-      const el = loggerRef.current;
+-      const scrollHeight = el.scrollHeight;
+-      if (scrollHeight !== loggerLastHeightRef.current) {
+-        el.scrollTop = scrollHeight;
+-        loggerLastHeightRef.current = scrollHeight;
+-      }
+-    }
+-  }, [logs]);
+-
+   // listen for log events and store them
+   useEffect(() => {
+     client.on("log", log);
+@@ -321,7 +307,7 @@
+             : `⏸️${open ? " Paused" : ""}`}
+         </div>
+       </section>
+-      <div className="side-panel-container" ref={loggerRef}>
++      <div className="side-panel-container">
+         <Logger
+           filter={(selectedOption?.value as LoggerFilterType) || "none"}
+         />
