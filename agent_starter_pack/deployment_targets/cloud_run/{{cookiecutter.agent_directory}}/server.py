@@ -15,6 +15,7 @@
 import asyncio
 import json
 import logging
+import os
 from collections.abc import Callable
 from pathlib import Path
 
@@ -42,7 +43,9 @@ from .utils.typing import Feedback
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    # Security: Use environment variable for CORS origins instead of hardcoding "*"
+    # to prevent overly permissive access. Default to "*" for backward compatibility.
+    allow_origins=[origin.strip() for origin in os.getenv("ALLOW_ORIGINS", "*").split(",")],
     allow_methods=["*"],
     allow_headers=["*"],
 )
