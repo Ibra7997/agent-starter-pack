@@ -1,0 +1,3 @@
+## 2025-02-13 - [Prevent Over-Rendering by Avoiding Store Destructuring]
+**Learning:** Destructuring entire Zustand stores (e.g., `const { logs, log } = useLoggerStore()`) causes the React component to subscribe to all state updates in the store, leading to excessive and unnecessary re-renders. This is particularly problematic for heavy components like `SidePanel` that perform canvas rendering and media streaming.
+**Action:** Always use specific selector functions to extract only the state slices needed by the component (e.g., `const logs = useLoggerStore(state => state.logs)`). This precise subscription ensures the component only re-renders when the specific state it cares about changes.
