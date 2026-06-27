@@ -1,0 +1,3 @@
+## 2024-06-27 - Restoring lockfile integrity when a repo mixes lockfiles
+**Learning:** The adk_live_react frontend contains a `package-lock.json`, but the project requires `pnpm` usage. Accidentally running `npm install` destructively modifies `package-lock.json` and creates regressions. It is critical to strictly adhere to boundary rules ('Never do: Use npm or yarn') regardless of the presence of standard npm files.
+**Action:** Always verify the correct package manager before running any commands, and if an accidental `npm install` alters a lockfile, use `git restore package-lock.json` to recover the exact expected state.
