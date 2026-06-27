@@ -89,7 +89,12 @@ function SidePanel({
   }, [open, connectionExpanded]);
   const loggerRef = useRef<HTMLDivElement>(null);
   const loggerLastHeightRef = useRef<number>(-1);
-  const { log, logs } = useLoggerStore();
+  // Optimization: Use specific selector functions instead of destructuring the entire store.
+  // This prevents the SidePanel component from unnecessarily re-rendering when other,
+  // unrelated state in the store (like maxLogs) updates.
+  // Expected impact: Reduces unnecessary component re-renders when other state changes.
+  const log = useLoggerStore((state) => state.log);
+  const logs = useLoggerStore((state) => state.logs);
 
   const [textInput, setTextInput] = useState("");
   const [selectedOption, setSelectedOption] = useState<{
