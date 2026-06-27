@@ -228,7 +228,11 @@ const component = (log: StreamingLog) => {
 };
 
 export default function Logger({ filter = "none" }: LoggerProps) {
-  const { logs } = useLoggerStore();
+  // Optimization: Use specific selector functions instead of destructuring the entire store.
+  // This prevents the Logger component from unnecessarily re-rendering when other,
+  // unrelated state in the store (like maxLogs) updates.
+  // Expected impact: Reduces unnecessary component re-renders when other state changes.
+  const logs = useLoggerStore((state) => state.logs);
 
   const filterFn = filters[filter];
 
