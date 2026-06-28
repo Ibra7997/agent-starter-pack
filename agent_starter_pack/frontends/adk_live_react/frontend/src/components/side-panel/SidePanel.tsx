@@ -89,7 +89,9 @@ function SidePanel({
   }, [open, connectionExpanded]);
   const loggerRef = useRef<HTMLDivElement>(null);
   const loggerLastHeightRef = useRef<number>(-1);
-  const { log, logs } = useLoggerStore();
+  // Bolt: Optimize re-renders by selectively subscribing to only required Zustand store slices
+  const log = useLoggerStore((state) => state.log);
+  const logs = useLoggerStore((state) => state.logs);
 
   const [textInput, setTextInput] = useState("");
   const [selectedOption, setSelectedOption] = useState<{
