@@ -19,3 +19,20 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
+
+// Mock crypto.randomUUID for jsdom environment
+import { randomUUID } from "crypto";
+
+Object.defineProperty(global, "crypto", {
+  value: {
+    randomUUID: randomUUID,
+  },
+});
+
+// Mock HTMLMediaElement.prototype.play to return a resolved promise
+Object.defineProperty(window.HTMLMediaElement.prototype, "play", {
+  configurable: true,
+  value: function () {
+    return Promise.resolve();
+  },
+});
