@@ -18,8 +18,11 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+declare var test: any;
+declare var expect: any;
+
+test('renders the app', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const headerElement = screen.getByText(/Console/i);
+  expect(headerElement).not.toBeNull();
 });
