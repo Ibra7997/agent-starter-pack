@@ -15,6 +15,7 @@
 import asyncio
 import json
 import logging
+import os
 from collections.abc import Callable
 from pathlib import Path
 
@@ -40,9 +41,14 @@ from .utils.tracing import CloudTraceLoggingSpanExporter
 from .utils.typing import Feedback
 
 app = FastAPI()
+
+# Dynamically read ALLOW_ORIGINS for secure default CORS configuration
+allow_origins_env = os.getenv("ALLOW_ORIGINS")
+allow_origins = allow_origins_env.split(",") if allow_origins_env else []
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allow_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
