@@ -25,9 +25,15 @@ function arrayBufferToBase64(buffer: ArrayBuffer) {
   var binary = "";
   var bytes = new Uint8Array(buffer);
   var len = bytes.byteLength;
-  for (var i = 0; i < len; i++) {
-    binary += String.fromCharCode(bytes[i]);
+
+  // ⚡ Bolt: Chunked processing to avoid main thread blocking and max call stack size exceeded
+  // Processing 32KB chunks at a time is much faster than byte-by-byte concatenation
+  const CHUNK_SIZE = 32768;
+  for (var i = 0; i < len; i += CHUNK_SIZE) {
+    var chunk = bytes.subarray(i, i + CHUNK_SIZE);
+    binary += String.fromCharCode.apply(null, chunk as unknown as number[]);
   }
+
   return window.btoa(binary);
 }
 
