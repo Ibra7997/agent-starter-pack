@@ -1,0 +1,1 @@
+## 2024-07-02 - Icon-Only Button Accessibility\n**Learning:** Discovered icon-only buttons in SidePanel lacking ARIA labels, making them invisible to screen readers.\n**Action:** Implemented dynamic aria-labels and titles based on connection, mute, and toggle states.
