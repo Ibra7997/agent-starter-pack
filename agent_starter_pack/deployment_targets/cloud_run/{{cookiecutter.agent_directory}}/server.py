@@ -20,6 +20,7 @@ from pathlib import Path
 
 import backoff
 import google.auth
+import os
 from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -40,9 +41,12 @@ from .utils.tracing import CloudTraceLoggingSpanExporter
 from .utils.typing import Feedback
 
 app = FastAPI()
+# Security: Configure CORS allowed origins dynamically from environment variable
+allow_origins = os.environ.get("ALLOW_ORIGINS", "").split(",") if os.environ.get("ALLOW_ORIGINS") else []
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allow_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
