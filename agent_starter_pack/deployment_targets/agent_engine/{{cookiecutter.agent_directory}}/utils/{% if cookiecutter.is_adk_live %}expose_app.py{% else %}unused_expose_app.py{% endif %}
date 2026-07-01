@@ -22,6 +22,7 @@ from typing import Any, Literal
 import backoff
 import google.auth
 import vertexai
+import os
 from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -31,9 +32,12 @@ from pydantic import BaseModel
 from websockets.exceptions import ConnectionClosedError
 
 app = FastAPI()
+# Security: Configure CORS allowed origins dynamically from environment variable
+allow_origins = os.environ.get("ALLOW_ORIGINS", "").split(",") if os.environ.get("ALLOW_ORIGINS") else []
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allow_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
