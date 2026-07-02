@@ -228,7 +228,7 @@ const component = (log: StreamingLog) => {
 };
 
 export default function Logger({ filter = "none" }: LoggerProps) {
-  const { logs } = useLoggerStore();
+  const logs = useLoggerStore((state) => state.logs);
 
   const filterFn = filters[filter];
 
