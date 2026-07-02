@@ -52,16 +52,17 @@ type MediaStreamButtonProps = {
   offIcon: string;
   start: () => Promise<any>;
   stop: () => any;
+  ariaLabel: string;
 };
 
 const MediaStreamButton = memo(
-  ({ isStreaming, onIcon, offIcon, start, stop }: MediaStreamButtonProps) =>
+  ({ isStreaming, onIcon, offIcon, start, stop, ariaLabel }: MediaStreamButtonProps) =>
     isStreaming ? (
-      <button className={cn("action-button", { active: isStreaming })} onClick={stop}>
+      <button className={cn("action-button", { active: isStreaming })} onClick={stop} aria-label={ariaLabel} title={ariaLabel}>
         <span className="material-symbols-outlined">{onIcon}</span>
       </button>
     ) : (
-      <button className="action-button" onClick={start}>
+      <button className="action-button" onClick={start} aria-label={ariaLabel} title={ariaLabel}>
         <span className="material-symbols-outlined">{offIcon}</span>
       </button>
     ),
@@ -261,11 +262,11 @@ function SidePanel({
       <header className="console-header">
         <h2>Console</h2>
         {open ? (
-          <button className="toggle-button" onClick={() => setOpen(!open)}>
+          <button className="toggle-button" onClick={() => setOpen(!open)} aria-label="Toggle console" title="Toggle console">
             <RiSidebarFoldLine color="#b4b8bb" />
           </button>
         ) : (
-          <button className="toggle-button" onClick={() => setOpen(!open)}>
+          <button className="toggle-button" onClick={() => setOpen(!open)} aria-label="Toggle console" title="Toggle console">
             <RiSidebarUnfoldLine color="#b4b8bb" />
           </button>
         )}
@@ -324,6 +325,8 @@ function SidePanel({
             ref={connectButtonRef}
             className={cn("action-button connect-toggle", { connected })}
             onClick={connected ? disconnect : connect}
+            aria-label={connected ? "Disconnect" : "Connect"}
+            title={connected ? "Disconnect" : "Connect"}
           >
             <span className="material-symbols-outlined filled">
               {connected ? "pause" : "play_arrow"}
@@ -333,6 +336,8 @@ function SidePanel({
           <button
             className={cn("action-button mic-button", { active: !muted })}
             onClick={() => setMuted(!muted)}
+            aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+            title={muted ? "Unmute microphone" : "Mute microphone"}
           >
             {!muted ? (
               <span className="material-symbols-outlined filled">mic</span>
@@ -353,6 +358,7 @@ function SidePanel({
                 stop={changeStreams()}
                 onIcon="cancel_presentation"
                 offIcon="present_to_all"
+                ariaLabel={screenCapture.isStreaming ? "Stop screen sharing" : "Start screen sharing"}
               />
               <MediaStreamButton
                 isStreaming={webcam.isStreaming}
@@ -360,6 +366,7 @@ function SidePanel({
                 stop={changeStreams()}
                 onIcon="videocam_off"
                 offIcon="videocam"
+                ariaLabel={webcam.isStreaming ? "Turn off camera" : "Turn on camera"}
               />
             </>
           )}
@@ -438,6 +445,8 @@ function SidePanel({
           <button
             className="send-button material-symbols-outlined filled"
             onClick={handleSubmit}
+            aria-label="Send message"
+            title="Send message"
           >
             send
           </button>
