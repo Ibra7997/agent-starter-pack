@@ -24,10 +24,15 @@ import EventEmitter from "eventemitter3";
 function arrayBufferToBase64(buffer: ArrayBuffer) {
   var binary = "";
   var bytes = new Uint8Array(buffer);
-  var len = bytes.byteLength;
-  for (var i = 0; i < len; i++) {
-    binary += String.fromCharCode(bytes[i]);
+
+  // Chunked processing to avoid performance bottlenecks and stack overflow
+  // 32768 bytes per chunk is a safe limit for String.fromCharCode.apply
+  var chunkSize = 32768;
+  for (var i = 0; i < bytes.length; i += chunkSize) {
+    var chunk = bytes.subarray(i, i + chunkSize);
+    binary += String.fromCharCode.apply(null, chunk as unknown as number[]);
   }
+
   return window.btoa(binary);
 }
 
