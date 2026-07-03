@@ -1,0 +1,3 @@
+## 2024-07-03 - Optimize ArrayBuffer to Base64 Conversion
+**Learning:** Found a severe performance bottleneck in frontend audio processing. Specifically, when converting an ArrayBuffer to a base64 string, byte-by-byte string concatenation loops inside `arrayBufferToBase64` cause execution speed bottlenecks and stack overflow errors.
+**Action:** Avoid byte-by-byte string concatenation loops. Instead, use chunked processing (e.g., 32768 bytes per chunk) with `String.fromCharCode.apply(null, chunk as unknown as number[])` to prevent these bottlenecks. Avoid using `Array.from(chunk)` to reduce garbage collection overhead.
