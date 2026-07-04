@@ -22,11 +22,13 @@ import { createWorketFromSrc } from "./audioworklet-registry";
 import EventEmitter from "eventemitter3";
 
 function arrayBufferToBase64(buffer: ArrayBuffer) {
-  var binary = "";
-  var bytes = new Uint8Array(buffer);
-  var len = bytes.byteLength;
-  for (var i = 0; i < len; i++) {
-    binary += String.fromCharCode(bytes[i]);
+  let binary = "";
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 32768; // Chunk size to avoid stack overflow with apply
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const chunk = bytes.subarray(i, i + chunkSize);
+    // @ts-ignore - apply works with TypedArrays in modern browsers
+    binary += String.fromCharCode.apply(null, chunk);
   }
   return window.btoa(binary);
 }

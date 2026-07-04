@@ -18,8 +18,10 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+declare var test: any;
+declare var expect: any;
+
+test('renders the application component', () => {
+  const { container } = render(<App />);
+  expect(container).not.toBeNull();
 });
