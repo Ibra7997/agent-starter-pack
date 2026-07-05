@@ -57,11 +57,11 @@ type MediaStreamButtonProps = {
 const MediaStreamButton = memo(
   ({ isStreaming, onIcon, offIcon, start, stop }: MediaStreamButtonProps) =>
     isStreaming ? (
-      <button className={cn("action-button", { active: isStreaming })} onClick={stop}>
+      <button className={cn("action-button", { active: isStreaming })} onClick={stop} aria-label="Stop media stream" title="Stop media stream">
         <span className="material-symbols-outlined">{onIcon}</span>
       </button>
     ) : (
-      <button className="action-button" onClick={start}>
+      <button className="action-button" onClick={start} aria-label="Start media stream" title="Start media stream">
         <span className="material-symbols-outlined">{offIcon}</span>
       </button>
     ),
@@ -261,11 +261,11 @@ function SidePanel({
       <header className="console-header">
         <h2>Console</h2>
         {open ? (
-          <button className="toggle-button" onClick={() => setOpen(!open)}>
+          <button className="toggle-button" onClick={() => setOpen(!open)} aria-label="Collapse console" title="Collapse console">
             <RiSidebarFoldLine color="#b4b8bb" />
           </button>
         ) : (
-          <button className="toggle-button" onClick={() => setOpen(!open)}>
+          <button className="toggle-button" onClick={() => setOpen(!open)} aria-label="Expand console" title="Expand console">
             <RiSidebarUnfoldLine color="#b4b8bb" />
           </button>
         )}
@@ -279,6 +279,9 @@ function SidePanel({
         <button 
           className="connection-expander"
           onClick={() => setConnectionExpanded(!connectionExpanded)}
+          aria-expanded={connectionExpanded}
+          aria-label="Toggle connection settings"
+          title="Toggle connection settings"
         >
           Connection Settings
           <span>{connectionExpanded ? '▼' : '▶'}</span>
@@ -310,6 +313,8 @@ function SidePanel({
             <button 
               onClick={() => setShowFeedback(!sendFeedback)}
               className="feedback-button"
+              aria-label={sendFeedback ? "Hide feedback form" : "Show feedback form"}
+              title={sendFeedback ? "Hide feedback form" : "Show feedback form"}
             >
               {sendFeedback ? 'Hide Feedback' : 'Send Feedback'}
             </button>
@@ -324,6 +329,8 @@ function SidePanel({
             ref={connectButtonRef}
             className={cn("action-button connect-toggle", { connected })}
             onClick={connected ? disconnect : connect}
+            aria-label={connected ? "Disconnect" : "Connect"}
+            title={connected ? "Disconnect" : "Connect"}
           >
             <span className="material-symbols-outlined filled">
               {connected ? "pause" : "play_arrow"}
@@ -333,6 +340,8 @@ function SidePanel({
           <button
             className={cn("action-button mic-button", { active: !muted })}
             onClick={() => setMuted(!muted)}
+            aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+            title={muted ? "Unmute microphone" : "Mute microphone"}
           >
             {!muted ? (
               <span className="material-symbols-outlined filled">mic</span>
@@ -438,6 +447,8 @@ function SidePanel({
           <button
             className="send-button material-symbols-outlined filled"
             onClick={handleSubmit}
+            aria-label="Send message"
+            title="Send message"
           >
             send
           </button>
