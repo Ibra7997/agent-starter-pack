@@ -228,7 +228,8 @@ const component = (log: StreamingLog) => {
 };
 
 export default function Logger({ filter = "none" }: LoggerProps) {
-  const { logs } = useLoggerStore();
+  // ⚡ Bolt: Use a selector to subscribe only to the 'logs' state to prevent unnecessary component re-renders when other state properties change.
+  const logs = useLoggerStore((state) => state.logs);
 
   const filterFn = filters[filter];
 

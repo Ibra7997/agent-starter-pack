@@ -1,0 +1,3 @@
+## 2024-07-06 - Zustand Store Destructuring Performance Bottleneck
+**Learning:** Destructuring entire Zustand stores (e.g., `const { logs } = useLoggerStore()`) causes React components to unnecessarily re-render whenever ANY state in the store changes, even if the component only uses a specific piece of state. This can be a significant performance bottleneck, especially in components that frequently update, like loggers or side panels handling streaming data.
+**Action:** Always use specific selector functions to subscribe only to the required state updates when using Zustand (e.g., `const logs = useLoggerStore(state => state.logs)`). Avoid destructuring the entire store return value.
