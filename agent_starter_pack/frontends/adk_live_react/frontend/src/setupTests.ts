@@ -19,3 +19,5 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
+import * as crypto from 'crypto'; Object.defineProperty(global, 'crypto', { value: { randomUUID: () => crypto.randomUUID() } });
+window.HTMLMediaElement.prototype.play = () => Promise.resolve();
