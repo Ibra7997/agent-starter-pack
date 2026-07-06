@@ -261,11 +261,11 @@ function SidePanel({
       <header className="console-header">
         <h2>Console</h2>
         {open ? (
-          <button className="toggle-button" onClick={() => setOpen(!open)}>
+          <button className="toggle-button" onClick={() => setOpen(!open)} aria-label="Collapse console" title="Collapse console">
             <RiSidebarFoldLine color="#b4b8bb" />
           </button>
         ) : (
-          <button className="toggle-button" onClick={() => setOpen(!open)}>
+          <button className="toggle-button" onClick={() => setOpen(!open)} aria-label="Expand console" title="Expand console">
             <RiSidebarUnfoldLine color="#b4b8bb" />
           </button>
         )}
@@ -324,6 +324,8 @@ function SidePanel({
             ref={connectButtonRef}
             className={cn("action-button connect-toggle", { connected })}
             onClick={connected ? disconnect : connect}
+            aria-label={connected ? "Disconnect" : "Connect"}
+            title={connected ? "Disconnect" : "Connect"}
           >
             <span className="material-symbols-outlined filled">
               {connected ? "pause" : "play_arrow"}
@@ -333,6 +335,8 @@ function SidePanel({
           <button
             className={cn("action-button mic-button", { active: !muted })}
             onClick={() => setMuted(!muted)}
+            aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+            title={muted ? "Unmute microphone" : "Mute microphone"}
           >
             {!muted ? (
               <span className="material-symbols-outlined filled">mic</span>
@@ -438,6 +442,8 @@ function SidePanel({
           <button
             className="send-button material-symbols-outlined filled"
             onClick={handleSubmit}
+            aria-label="Send message"
+            title="Send message"
           >
             send
           </button>
