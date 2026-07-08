@@ -14,12 +14,14 @@
  * limitations under the License.
  */
 
+/// <reference types="jest" />
+
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders components correctly', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const headerElement = screen.getByText(/Console/i);
+  expect(headerElement).not.toBeNull();
 });

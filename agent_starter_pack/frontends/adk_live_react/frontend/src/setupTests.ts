@@ -19,3 +19,17 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
+const crypto = require("crypto");
+Object.defineProperty(global, "crypto", {
+  value: {
+    randomUUID: () => crypto.randomUUID(),
+  },
+});
+Object.defineProperty(global.window.HTMLMediaElement.prototype, 'play', {
+  configurable: true,
+  // jsdom does not implement HTMLMediaElement.play()
+  // we can mock it by returning a resolved promise
+  get() {
+    return () => Promise.resolve();
+  }
+});
