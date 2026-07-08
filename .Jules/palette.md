@@ -1,0 +1,3 @@
+## 2024-07-08 - Added ARIA labels and titles to icon-only buttons
+**Learning:** Found several icon-only buttons in the `SidePanel.tsx` that lacked accessibility labels, such as the mic toggle, connection toggle, screen share, and webcam buttons. These are crucial elements for an application primarily focused on real-time media streaming and tool usage. Screen readers would not have been able to interpret their purpose, and sighted users had no tooltips to rely on.
+**Action:** Applied `aria-label` and `title` attributes uniformly to all such buttons. Updated the custom `MediaStreamButton` component to accept a `label` prop to keep its accessibility tags dynamic. Moving forward, will always verify `aria-label` and `title` tags on custom icon-only components.
